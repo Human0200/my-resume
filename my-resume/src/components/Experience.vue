@@ -2,6 +2,7 @@
   <section class="experience-section">
     <div class="container">
       <h2>Опыт работы</h2>
+      <p class="total-experience">Общий опыт работы: {{ totalExperience }}</p>
       <div class="timeline">
         <div v-for="(job, index) in jobs" :key="index" class="timeline-item">
           <div class="timeline-period">
@@ -28,10 +29,26 @@ export default {
   name: 'ExperienceSection',
   data() {
     return {
+      totalExperience: '3 года 8 месяцев',
       jobs: [
         {
-          period: 'Декабрь 2023 — настоящее время',
-          duration: '1 год 8 месяцев',
+          period: 'Июль 2025 — настоящее время',
+          duration: '1 год 3 месяца',
+          position: '1С-Битрикс разработчик',
+          company: 'LeadSpace',
+          location: 'Пермь',
+          industry: 'Информационные технологии, системная интеграция, интернет',
+          responsibilities: [
+            'Разработка и поддержка сайтов на 1С-Битрикс:Сайт',
+            'Создание и поддержка расширений/приложений для Битрикс24',
+            'Программирование на PHP(d7, Crest, bx24phpsdk), JavaScript, HTML, CSS',
+            'Интеграция с внешними системами (CRM, ERP, CMS)',
+            'Настройка Битрикс24: аналитические отчеты, сущности CRM, бизнес-процессы'
+          ]
+        },
+        {
+          period: 'Декабрь 2023 — Июнь 2025',
+          duration: '1 год 6 месяцев',
           position: '1С-Битрикс разработчик',
           company: 'АО Бэкграунд',
           location: 'Пермь, bg59.ru',
@@ -106,6 +123,19 @@ h2 {
   margin-bottom: 3rem;
   color: #2a5298;
   font-size: 2rem;
+}
+
+.total-experience {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #2a5298;
+  background-color: #eef3fc;
+  display: block;
+  width: fit-content;
+  margin: 0 auto 3rem;
+  padding: 10px 24px;
+  border-radius: 6px;
 }
 
 .timeline {

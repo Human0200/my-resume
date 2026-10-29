@@ -11,7 +11,7 @@
         <div class="info-grid">
           <div class="info-item">
             <i class="fas fa-birthday-cake"></i>
-            <span>23 года</span>
+            <span>25 лет</span>
           </div>
           <div class="info-item">
             <i class="fas fa-envelope"></i>
