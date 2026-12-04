@@ -1,49 +1,47 @@
 <template>
-  <section class="about-section">
+  <section class="about-section" id="about">
     <div class="container">
-      <h2>Обо мне</h2>
-      <div class="about-content">
-<div class="about-text">
-  <p>Техник по информационным системам. Имею опыт разработки и поддержки web-приложений, хорошо разбираюсь в таких технологиях, как PHP и JavaScript. Владею навыками работы с системой Битрикс, включая настройку и интеграцию CRM-решений. Постоянно совершенствую свои знания в области программирования и информационных технологий, стремлюсь к профессиональному и личностному росту.</p>
-  
-  <h3>Личные качества:</h3>
-  <ul>
-    <li>Ответственный и дисциплинированный</li>
-    <li>Высокая работоспособность и готовность к обучению новым технологиям (включая Bitrix, CRM-системы, PHP, JavaScript)</li>
-    <li>Способность к самоорганизации и решению задач</li>
-    <li>Коммуникабельность и умение работать в команде</li>
-    <li>Аналитическое мышление и внимательность к деталям</li>
-  </ul>
-</div>
-        
-        <div class="about-details">
-          <div class="detail-card">
-            <h4>Гражданство</h4>
-            <p>Россия</p>
-          </div>
-          
-          <div class="detail-card">
-            <h4>Разрешение на работу</h4>
-            <p>Россия</p>
-          </div>
+      <div class="section-header">
+        <span v-reveal="'up'" class="section-badge"><i class="fas fa-user"></i> Профиль</span>
+        <h2 v-reveal="'up'" data-delay="80" class="section-heading">Обо мне</h2>
+      </div>
 
-          <div class="detail-card">
-            <h4>Образование</h4>
-            <p>Среднее проф. и неоконченное высшее</p>
-            <h4>Образовательная организация</h4>
-            <p>РЭУ им Г.В. Плеханова</p>
-            <h4>Специальность</h4>
-            <p>Информационные системы/Прикладная информатика</p>
-          </div>
-          
-          <div class="detail-card">
-            <h4>Готовность к переезду</h4>
-            <p>Не готов к переезду, готов к редким командировкам</p>
-          </div>
-          
-          <div class="detail-card">
-            <h4>Водительские права</h4>
-            <p>Категория B, есть автомобиль</p>
+      <div class="about-content">
+        <div v-reveal="'right'" data-delay="80" class="about-card about-text">
+          <div class="card-accent-line"></div>
+          <p class="lead-text">
+            Техник по информационным системам и Fullstack-разработчик. Имею практический опыт разработки и поддержки
+            веб-приложений, уверенно работаю с PHP, JavaScript и современными фреймворками.
+          </p>
+          <p class="body-text">
+            Специализируюсь на платформе 1С-Битрикс и Битрикс24, включая разработку кастомных модулей, приложений и
+            интеграцию CRM-решений с внешними сервисами. Постоянно развиваюсь в сфере веб-технологий и архитектуры.
+          </p>
+
+          <h3>Личные качества</h3>
+          <ul class="qualities-list">
+            <li v-for="(item, idx) in qualities" :key="idx">
+              <span class="check-icon"><i class="fas fa-check"></i></span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about-details">
+          <div
+            v-for="(card, idx) in detailCards"
+            :key="card.title"
+            v-reveal="'up'"
+            :data-delay="80 + idx * 60"
+            class="detail-card"
+          >
+            <div class="detail-icon">
+              <i :class="card.icon"></i>
+            </div>
+            <div class="detail-body">
+              <h4>{{ card.title }}</h4>
+              <p v-for="(line, lIdx) in card.lines" :key="lIdx">{{ line }}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -53,73 +51,184 @@
 
 <script>
 export default {
-  name: 'AboutSection'
+  name: 'AboutSection',
+  data() {
+    return {
+      qualities: [
+        'Ответственный и дисциплинированный подход к задачам',
+        'Высокая работоспособность и быстрая адаптация к новым технологиям (Bitrix, CRM, PHP, JS)',
+        'Умение самостоятельно организовывать процесс разработки и доводить задачи до результата',
+        'Коммуникабельность и эффективная работа в команде',
+        'Аналитическое мышление и внимательность к деталям'
+      ],
+      detailCards: [
+        {
+          icon: 'fas fa-graduation-cap',
+          title: 'Образование',
+          lines: [
+            'Среднее проф. и неоконченное высшее',
+            'РЭУ им. Г.В. Плеханова — Информационные системы / Прикладная информатика',
+            'Московский финансово-промышленный университет «Синергия», Москва (2029)'
+          ]
+        },
+        {
+          icon: 'fas fa-map-marked-alt',
+          title: 'Локация и переезд',
+          lines: ['г. Новороссийск', 'Готов к переезду']
+        },
+        {
+          icon: 'fas fa-passport',
+          title: 'Гражданство и статус',
+          lines: ['Гражданство: Россия', 'Разрешение на работу: Россия']
+        },
+        {
+          icon: 'fas fa-car',
+          title: 'Водительские права',
+          lines: ['Категория B, есть личный автомобиль']
+        }
+      ]
+    }
+  }
 }
 </script>
 
 <style scoped>
 .about-section {
-  padding: 4rem 0;
-  background-color: #f9f9f9;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-h2 {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  text-align: center;
-  color: #2a5298;
+  padding: 5.5rem 0;
+  background-color: var(--bg-page);
 }
 
 .about-content {
-  display: flex;
-  gap: 3rem;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+  align-items: start;
 }
 
-.about-text {
-  flex: 2;
+.about-card {
+  position: relative;
+  background: var(--bg-surface);
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.card-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent-gradient);
+}
+
+.lead-text {
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.body-text {
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.about-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.qualities-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.qualities-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.check-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
 }
 
 .about-details {
-  flex: 1;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.1rem;
 }
 
 .detail-card {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--bg-surface);
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.detail-card h4 {
-  margin-top: 0;
-  color: #2a5298;
+.detail-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+.detail-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.1rem;
 }
 
-.detail-card p {
-  margin-bottom: 0;
+.detail-body h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
 }
 
-ul {
-  padding-left: 1.2rem;
+.detail-body p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
 }
 
-li {
-  margin-bottom: 0.5rem;
+.detail-body p + p {
+  margin-top: 0.2rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .about-content {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 }
 </style>

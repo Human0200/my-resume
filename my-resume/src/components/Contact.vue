@@ -1,26 +1,34 @@
 <template>
   <section class="contact-section" id="contact">
     <div class="container">
-      <h2 class="section-title">Контакты</h2>
+      <div class="section-header">
+        <span v-reveal="'up'" class="section-badge"><i class="fas fa-paper-plane"></i> Связь</span>
+        <h2 v-reveal="'up'" data-delay="80" class="section-heading">Контакты</h2>
+        <p v-reveal="'up'" data-delay="120" class="section-sub">
+          Открыт к интересным проектам и предложениям о сотрудничестве
+        </p>
+      </div>
 
       <div class="contact-content">
-        <div class="contact-info">
-          <div class="contact-item" v-for="(item, index) in contacts" :key="index">
-            <div class="icon-wrapper">
-              <i :class="item.icon"></i>
-            </div>
-            <div class="contact-details">
-              <a v-if="item.link" :href="item.link" target="_blank" rel="noopener">{{ item.value }}</a>
-              <span v-else>{{ item.value }}</span>
-              <p class="contact-label">{{ item.label }}</p>
+        <div v-reveal="'right'" data-delay="140" class="contact-info">
+          <div class="contact-cards">
+            <div class="contact-item" v-for="(item, index) in contacts" :key="index">
+              <div class="icon-wrapper">
+                <i :class="item.icon"></i>
+              </div>
+              <div class="contact-details">
+                <p class="contact-label">{{ item.label }}</p>
+                <a v-if="item.link" :href="item.link" target="_blank" rel="noopener">{{ item.value }}</a>
+                <span v-else>{{ item.value }}</span>
+              </div>
             </div>
           </div>
 
           <div class="social-links">
-            <a 
-              v-for="(social, index) in socials" 
-              :key="'social-'+index" 
-              :href="social.link" 
+            <a
+              v-for="(social, index) in socials"
+              :key="'social-' + index"
+              :href="social.link"
               target="_blank"
               rel="noopener"
               :aria-label="social.name"
@@ -30,14 +38,16 @@
           </div>
         </div>
 
-        <div class="contact-form">
+        <div v-reveal="'left'" data-delay="180" class="contact-form">
           <h3 class="form-title">Напишите мне</h3>
           <form @submit.prevent="sendMessage" class="message-form">
             <div class="form-group" :class="{ 'has-error': errors.name }">
-              <input 
-                type="text" 
-                v-model="form.name" 
-                placeholder="Ваше имя" 
+              <label for="contact-name">Имя</label>
+              <input
+                id="contact-name"
+                type="text"
+                v-model="form.name"
+                placeholder="Как к вам обращаться?"
                 required
                 @focus="clearError('name')"
               >
@@ -45,10 +55,12 @@
             </div>
 
             <div class="form-group" :class="{ 'has-error': errors.email }">
-              <input 
-                type="email" 
-                v-model="form.email" 
-                placeholder="Ваш email" 
+              <label for="contact-email">Email</label>
+              <input
+                id="contact-email"
+                type="email"
+                v-model="form.email"
+                placeholder="name@example.com"
                 required
                 @focus="clearError('email')"
               >
@@ -56,9 +68,11 @@
             </div>
 
             <div class="form-group" :class="{ 'has-error': errors.message }">
-              <textarea 
-                v-model="form.message" 
-                placeholder="Ваше сообщение" 
+              <label for="contact-message">Сообщение</label>
+              <textarea
+                id="contact-message"
+                v-model="form.message"
+                placeholder="Расскажите о вашей задаче или предложении..."
                 required
                 @focus="clearError('message')"
               ></textarea>
@@ -66,7 +80,9 @@
             </div>
 
             <button type="submit" class="submit-btn" :disabled="isSubmitting">
-              <span v-if="!isSubmitting">Отправить</span>
+              <span v-if="!isSubmitting">
+                <i class="fas fa-paper-plane"></i> Отправить сообщение
+              </span>
               <span v-else class="loading">
                 <i class="fas fa-spinner fa-spin"></i> Отправка...
               </span>
@@ -76,7 +92,6 @@
       </div>
     </div>
 
-    <!-- Уведомление -->
     <transition name="slide">
       <div
         v-if="notification.show"
@@ -90,7 +105,7 @@
 </template>
 
 <script>
-import emailjs from '@emailjs/browser';
+import emailjs from '@emailjs/browser'
 
 export default {
   name: 'ContactSection',
@@ -98,14 +113,14 @@ export default {
     return {
       contacts: [
         { icon: 'fas fa-envelope', value: 'login00200@gmail.com', link: 'mailto:login00200@gmail.com', label: 'Email' },
-        { icon: 'fab fa-vk', value: 'vk.com/antosian', link: 'https://vk.com/antosian ', label: 'VKontakte' },
-        { icon: 'fab fa-telegram', value: '@ruant02', link: 'https://t.me/ruant02 ', label: 'Telegram' },
-        { icon: 'fab fa-github', value: 'github.com/Human00200', link: 'https://github.com/Human0200 ', label: 'GitHub' },
-        { icon: 'fas fa-map-marker-alt', value: 'Пермь, Россия', label: 'Местоположение' }
+        { icon: 'fab fa-telegram-plane', value: '@ruant02', link: 'https://t.me/ruant02', label: 'Telegram' },
+        { icon: 'fab fa-vk', value: 'vk.com/antosian', link: 'https://vk.com/antosian', label: 'VKontakte' },
+        { icon: 'fab fa-github', value: 'github.com/Human0200', link: 'https://github.com/Human0200', label: 'GitHub' },
+        { icon: 'fas fa-map-marker-alt', value: 'Новороссийск, Россия', label: 'Местоположение' }
       ],
       socials: [
-        { name: 'VKontakte', icon: 'fab fa-vk', link: 'https://vk.com/antosian ' },
-        { name: 'Telegram', icon: 'fab fa-telegram', link: 'https://t.me/ruant02 ' },
+        { name: 'VKontakte', icon: 'fab fa-vk', link: 'https://vk.com/antosian' },
+        { name: 'Telegram', icon: 'fab fa-telegram-plane', link: 'https://t.me/ruant02' },
         { name: 'GitHub', icon: 'fab fa-github', link: 'https://github.com/Human0200' },
         { name: 'Email', icon: 'fas fa-envelope', link: 'mailto:login00200@gmail.com' }
       ],
@@ -125,52 +140,52 @@ export default {
         message: '',
         type: 'success'
       }
-    };
+    }
   },
   methods: {
     validateForm() {
-      let isValid = true;
+      let isValid = true
 
       if (!this.form.name.trim()) {
-        this.errors.name = 'Пожалуйста, введите ваше имя';
-        isValid = false;
+        this.errors.name = 'Пожалуйста, введите ваше имя'
+        isValid = false
       }
 
       if (!this.form.email.trim()) {
-        this.errors.email = 'Пожалуйста, введите ваш email';
-        isValid = false;
+        this.errors.email = 'Пожалуйста, введите ваш email'
+        isValid = false
       } else if (!/^\S+@\S+\.\S+$/.test(this.form.email)) {
-        this.errors.email = 'Пожалуйста, введите корректный email';
-        isValid = false;
+        this.errors.email = 'Пожалуйста, введите корректный email'
+        isValid = false
       }
 
       if (!this.form.message.trim()) {
-        this.errors.message = 'Пожалуйста, введите ваше сообщение';
-        isValid = false;
+        this.errors.message = 'Пожалуйста, введите ваше сообщение'
+        isValid = false
       }
 
-      return isValid;
+      return isValid
     },
     clearError(field) {
-      this.errors[field] = '';
+      this.errors[field] = ''
     },
     showNotification(message, type = 'success') {
       this.notification = {
         show: true,
         message,
         type
-      };
+      }
       setTimeout(() => {
-        this.hideNotification();
-      }, 5000);
+        this.hideNotification()
+      }, 5000)
     },
     hideNotification() {
-      this.notification.show = false;
+      this.notification.show = false
     },
     async sendMessage() {
-      if (!this.validateForm()) return;
+      if (!this.validateForm()) return
 
-      this.isSubmitting = true;
+      this.isSubmitting = true
 
       try {
         const templateParams = {
@@ -178,296 +193,266 @@ export default {
           email: this.form.email,
           message: this.form.message,
           time: new Date().toLocaleString()
-        };
+        }
 
         await emailjs.send(
-          'service_uozg6wo',     // Замените на свой Service ID
-          'template_as9lc8i',    // Замените на свой Template ID
+          'service_uozg6wo',
+          'template_as9lc8i',
           templateParams,
-          '_qD0EhgsHlYKIYuVn'   // Замените на свой Public Key
-        );
+          '_qD0EhgsHlYKIYuVn'
+        )
 
-        this.showNotification('Сообщение отправлено! Я свяжусь с вами в ближайшее время.');
+        this.showNotification('Сообщение отправлено! Я свяжусь с вами в ближайшее время.')
 
-        // Очистка формы
         this.form = {
           name: '',
           email: '',
           message: ''
-        };
+        }
       } catch (error) {
-        console.error('Ошибка отправки:', error);
-        this.showNotification('Произошла ошибка при отправке. Пожалуйста, попробуйте позже.', 'error');
+        console.error('Ошибка отправки:', error)
+        this.showNotification('Произошла ошибка при отправке. Пожалуйста, попробуйте позже.', 'error')
       } finally {
-        this.isSubmitting = false;
+        this.isSubmitting = false
       }
     }
   }
-};
+}
 </script>
 
 <style scoped>
-/* Основные стили секции */
 .contact-section {
-  padding: 80px 0;
-  background-color: #f9f9f9;
+  padding: 5.5rem 0;
+  background-color: var(--bg-page);
   position: relative;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.section-title {
-  text-align: center;
-  font-size: 2.5rem;
-  margin-bottom: 60px;
-  color: #333;
-  position: relative;
-}
-
-.section-title::after {
-  content: '';
-  display: block;
-  width: 80px;
-  height: 4px;
-  background: #3a86ff;
-  margin: 15px auto 0;
-}
-
-/* Контент контактов */
 .contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.contact-cards {
   display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.contact-info {
-  flex: 1;
-  min-width: 300px;
-}
-
-.contact-form {
-  flex: 1;
-  min-width: 300px;
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
-
-/* Элементы контактов */
 .contact-item {
   display: flex;
-  align-items: flex-start;
-  margin-bottom: 25px;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-item:hover {
+  transform: translateX(4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .icon-wrapper {
-  font-size: 1.5rem;
-  color: #3a86ff;
-  margin-right: 20px;
-  width: 30px;
-  text-align: center;
-}
-
-.contact-details {
-  flex: 1;
-}
-
-.contact-details a {
-  color: #333;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.contact-details a:hover {
-  color: #3a86ff;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
 }
 
 .contact-label {
-  margin-top: 5px;
-  font-size: 0.9rem;
-  color: #666;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
 }
 
-/* Социальные сети */
+.contact-details a,
+.contact-details span {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: color 0.2s ease;
+}
+
+.contact-details a:hover {
+  color: var(--accent-primary);
+}
+
 .social-links {
   display: flex;
-  gap: 15px;
-  margin-top: 30px;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
 }
 
 .social-links a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #f0f0f0;
-  color: #333;
-  font-size: 1.2rem;
-  transition: all 0.3s;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
 }
 
 .social-links a:hover {
-  background: #3a86ff;
-  color: white;
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #ffffff;
   transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
 }
 
-/* Форма */
+.contact-form {
+  background: var(--bg-surface);
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
 .form-title {
-  font-size: 1.8rem;
-  margin-bottom: 25px;
-  color: #333;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
 }
 
 .message-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.15rem;
 }
 
 .form-group {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: 12px 15px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 1rem;
-  transition: border-color 0.3s;
+  padding: 0.85rem 1rem;
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .form-group textarea {
-  min-height: 150px;
+  min-height: 135px;
   resize: vertical;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #3a86ff;
+  background: var(--bg-surface);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
 }
 
-/* Ошибки */
 .has-error input,
 .has-error textarea {
-  border-color: #ff3860;
+  border-color: #ef4444;
 }
 
 .error-message {
-  display: block;
-  color: #ff3860;
-  font-size: 0.8rem;
-  margin-top: 5px;
+  color: #ef4444;
+  font-size: 0.82rem;
 }
 
-/* Кнопка */
 .submit-btn {
-  background: #3a86ff;
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: var(--accent-gradient);
+  color: #ffffff;
   border: none;
-  padding: 12px 25px;
-  font-size: 1rem;
-  border-radius: 5px;
+  padding: 0.95rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.submit-btn:hover {
-  background: #2667cc;
+.submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38);
 }
 
 .submit-btn:disabled {
-  background: #cccccc;
+  opacity: 0.65;
   cursor: not-allowed;
-  transform: none;
 }
 
-/* Уведомления */
 .notification {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  padding: 15px 25px;
-  border-radius: 5px;
-  color: white;
+  bottom: 24px;
+  right: 24px;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  color: #ffffff;
   font-weight: 500;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-lg);
   z-index: 1000;
   cursor: pointer;
-  animation: slideIn 0.3s ease-out forwards;
 }
 
 .notification.success {
-  background-color: #4CAF50;
+  background: #10b981;
 }
 
 .notification.error {
-  background-color: #F44336;
+  background: #ef4444;
 }
 
-/* Анимации */
-@keyframes slideIn {
-  from {
-    transform: translateY(100px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.3s ease;
 }
 
-@keyframes slideOut {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(100px);
-    opacity: 0;
-  }
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateY(30px);
+  opacity: 0;
 }
 
-.notification-leave-active {
-  animation: slideOut 0.3s ease-in forwards;
-}
-
-.loading {
-  display: inline-flex;
-  align-items: center;
-}
-
-.loading i {
-  margin-right: 8px;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Адаптивность */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .contact-content {
-    flex-direction: column;
-  }
-  
-  .section-title {
-    font-size: 2rem;
-    margin-bottom: 40px;
+    grid-template-columns: 1fr;
   }
 }
 </style>

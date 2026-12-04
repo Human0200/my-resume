@@ -1,21 +1,43 @@
 <template>
-  <section class="experience-section">
+  <section class="experience-section" id="experience">
     <div class="container">
-      <h2>Опыт работы</h2>
-      <p class="total-experience">Общий опыт работы: {{ totalExperience }}</p>
+      <div class="section-header">
+        <span v-reveal="'up'" class="section-badge"><i class="fas fa-briefcase"></i> Карьера</span>
+        <h2 v-reveal="'up'" data-delay="80" class="section-heading">Опыт работы</h2>
+        <div v-reveal="'zoom'" data-delay="140" class="total-experience">
+          <i class="fas fa-clock"></i>
+          <span>Общий опыт работы: <strong>{{ totalExperience }}</strong></span>
+        </div>
+      </div>
+
       <div class="timeline">
-        <div v-for="(job, index) in jobs" :key="index" class="timeline-item">
-          <div class="timeline-period">
-            {{ job.period }}
-            <span class="timeline-duration">{{ job.duration }}</span>
-          </div>
-          <div class="timeline-content">
+        <div
+          v-for="(job, index) in jobs"
+          :key="index"
+          v-reveal="index % 2 === 0 ? 'right' : 'left'"
+          :data-delay="index * 110"
+          class="timeline-item"
+        >
+          <div class="timeline-node" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <span class="timeline-period">{{ job.period }}</span>
+              <span class="timeline-duration">{{ job.duration }}</span>
+            </div>
+
             <h3>{{ job.position }}</h3>
-            <h4>{{ job.company }}</h4>
-            <p class="location">{{ job.location }}</p>
+
+            <div class="company-meta">
+              <span class="company-name"><i class="fas fa-building"></i> {{ job.company }}</span>
+              <span class="company-location"><i class="fas fa-map-marker-alt"></i> {{ job.location }}</span>
+            </div>
+
             <p class="industry">{{ job.industry }}</p>
-            <ul>
-              <li v-for="(responsibility, i) in job.responsibilities" :key="i">{{ responsibility }}</li>
+
+            <ul class="responsibilities">
+              <li v-for="(responsibility, i) in job.responsibilities" :key="i">
+                {{ responsibility }}
+              </li>
             </ul>
           </div>
         </div>
@@ -29,7 +51,7 @@ export default {
   name: 'ExperienceSection',
   data() {
     return {
-      totalExperience: '3 года 8 месяцев',
+      totalExperience: '3 года 4 месяца',
       jobs: [
         {
           period: 'Июль 2025 — настоящее время',
@@ -39,9 +61,9 @@ export default {
           location: 'Пермь',
           industry: 'Информационные технологии, системная интеграция, интернет',
           responsibilities: [
-            'Разработка и поддержка сайтов на 1С-Битрикс:Сайт',
-            'Создание и поддержка расширений/приложений для Битрикс24',
-            'Программирование на PHP(d7, Crest, bx24phpsdk), JavaScript, HTML, CSS',
+            'Разработка и поддержка сайтов на 1С-Битрикс: Управление сайтом',
+            'Создание и поддержка расширений и приложений для Битрикс24',
+            'Программирование на PHP (D7, CRest, bx24phpsdk), JavaScript, HTML, CSS',
             'Интеграция с внешними системами (CRM, ERP, CMS)',
             'Настройка Битрикс24: аналитические отчеты, сущности CRM, бизнес-процессы'
           ]
@@ -55,11 +77,11 @@ export default {
           industry: 'Информационные технологии, системная интеграция, интернет',
           responsibilities: [
             'Разработка веб-сайтов на платформе 1С-Битрикс',
-            'Создание расширений/приложений для Битрикс24 (облако и коробка) и их поддержка',
-            'Программирование на PHP(d7, Crest, bx24phpsdk), JavaScript(jqery, Bootstrap), HTML, CSS',
+            'Создание расширений и приложений для Битрикс24 (облако и коробка) и их поддержка',
+            'Программирование на PHP (D7, CRest, bx24phpsdk), JavaScript (jQuery, Bootstrap), HTML, CSS',
             'Интеграция с другими системами (CRM, ERP, CMS)',
             'Управление базами данных MySQL',
-            'Работа с bitrix Framework, администрирование CentOs/BitrixVm',
+            'Работа с Bitrix Framework, администрирование CentOS / BitrixVM',
             'Настройка Битрикс24: аналитические отчеты, сущности CRM, бизнес-процессы'
           ]
         },
@@ -74,36 +96,21 @@ export default {
             'Разработка и поддержка сайтов на WordPress',
             'Интеграция плагинов: WooCommerce, Contact Form 7, Yoast SEO',
             'Ускорение загрузки сайта (оптимизация изображений, кэширование)',
-            'Работа с Elementor',
-            'Настройка доменов, SSL-сертификатов'
+            'Верстка и кастомизация в Elementor',
+            'Настройка доменов и SSL-сертификатов'
           ]
         },
         {
           period: 'Июнь 2023 — Январь 2025',
           duration: '1 год 8 месяцев',
-          position: 'Асессор/ Специалист по разметке данных',
+          position: 'Асессор / Специалист по разметке данных',
           company: 'ООО Рокет Проджект',
           location: 'Пермь, trainingdata.solutions',
           industry: 'Информационные технологии, системная интеграция, интернет',
           responsibilities: [
             'Разметка данных вручную: категоризация текста, определение объектов на изображениях',
-            'Работа в CVAT, Photoshop',
+            'Работа в CVAT и Photoshop',
             'Присвоение каждому примеру обучающей выборки соответствующего ярлыка или класса'
-          ]
-        },
-        {
-          period: 'Февраль 2023 — Май 2023',
-          duration: '4 месяца',
-          position: 'Системный администратор',
-          company: 'МАОУ СОШ №6',
-          location: 'Пермь',
-          industry: 'Образовательные учреждения',
-          responsibilities: [
-            'Обслуживание школьного сервера',
-            'Написание технической документации',
-            'Обслуживание школьных компьютеров',
-            'Настройка локальных сетей',
-            'Удаленное консультирование пользователей'
           ]
         }
       ]
@@ -114,52 +121,54 @@ export default {
 
 <style scoped>
 .experience-section {
-  padding: 4rem 0;
-  background-color: white;
-}
-
-h2 {
-  text-align: center;
-  margin-bottom: 3rem;
-  color: #2a5298;
-  font-size: 2rem;
+  padding: 5.5rem 0;
+  background-color: var(--bg-surface);
 }
 
 .total-experience {
-  text-align: center;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #2a5298;
-  background-color: #eef3fc;
-  display: block;
-  width: fit-content;
-  margin: 0 auto 3rem;
-  padding: 10px 24px;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.total-experience i {
+  color: var(--accent-primary);
+}
+
+.total-experience strong {
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .timeline {
   position: relative;
-  max-width: 900px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
 .timeline::before {
   content: '';
   position: absolute;
-  width: 2px;
-  background-color: #2a5298;
+  width: 3px;
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary), rgba(14, 165, 233, 0.2));
   top: 0;
   bottom: 0;
   left: 50%;
-  margin-left: -1px;
+  transform: translateX(-50%);
+  border-radius: 3px;
 }
 
 .timeline-item {
-  padding: 20px 40px;
   position: relative;
   width: 50%;
-  box-sizing: border-box;
+  padding: 0.75rem 2.5rem 2rem;
 }
 
 .timeline-item:nth-child(odd) {
@@ -170,100 +179,133 @@ h2 {
   left: 50%;
 }
 
+.timeline-node {
+  position: absolute;
+  top: 1.65rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 4px solid var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+  z-index: 2;
+}
+
+.timeline-item:nth-child(odd) .timeline-node {
+  right: -9px;
+}
+
+.timeline-item:nth-child(even) .timeline-node {
+  left: -9px;
+}
+
+.timeline-card {
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+  background: var(--bg-surface);
+}
+
+.timeline-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
 .timeline-period {
-  padding: 10px 15px;
-  background-color: #2a5298;
-  color: white;
-  border-radius: 5px;
-  position: relative;
-  margin-bottom: 15px;
-  font-weight: bold;
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .timeline-duration {
-  display: block;
-  font-size: 0.8rem;
-  opacity: 0.8;
-  margin-top: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
 }
 
-.timeline-item:nth-child(odd) .timeline-period {
-  text-align: right;
+.timeline-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
 }
 
-.timeline-item:nth-child(even) .timeline-period {
-  text-align: left;
-}
-
-.timeline-content {
-  padding: 20px;
-  background-color: #f9f9f9;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.timeline-content h3 {
-  margin-top: 0;
-  color: #2a5298;
-}
-
-.timeline-content h4 {
-  margin: 5px 0;
-  color: #333;
-}
-
-.location, .industry {
+.company-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   font-size: 0.9rem;
-  color: #666;
-  margin: 5px 0;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 0.35rem;
 }
 
-.timeline-item::after {
-  content: '';
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  background-color: white;
-  border: 4px solid #2a5298;
-  border-radius: 50%;
-  top: 30px;
-  z-index: 1;
+.company-meta i {
+  margin-right: 0.35rem;
+  opacity: 0.85;
 }
 
-.timeline-item:nth-child(odd)::after {
-  right: -10px;
+.company-location {
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
-.timeline-item:nth-child(even)::after {
-  left: -10px;
+.industry {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
 }
 
-@media (max-width: 768px) {
+.responsibilities {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.responsibilities li::marker {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 820px) {
   .timeline::before {
-    left: 30px;
+    left: 20px;
+    transform: none;
   }
-  
+
   .timeline-item {
     width: 100%;
-    padding-left: 70px;
-    padding-right: 25px;
+    left: 0 !important;
+    padding: 0.5rem 0 1.75rem 3.25rem;
   }
-  
-  .timeline-item:nth-child(even) {
-    left: 0;
-  }
-  
-  .timeline-item:nth-child(odd) .timeline-period,
-  .timeline-item:nth-child(even) .timeline-period {
-    text-align: left;
-  }
-  
-  .timeline-item::after {
-    left: 20px;
-  }
-  
-  .timeline-item:nth-child(even)::after {
-    left: 20px;
+
+  .timeline-item:nth-child(odd) .timeline-node,
+  .timeline-item:nth-child(even) .timeline-node {
+    left: 12px;
+    right: auto;
   }
 }
 </style>
